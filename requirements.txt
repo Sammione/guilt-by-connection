@@ -1,0 +1,7 @@
+# Exact versions used to produce the reported results (run on CPU, Python 3.13.18).
+# Newer versions should give the same results up to small floating-point differences.
+torch==2.16.0
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
