@@ -29,7 +29,7 @@ What changed in the code and the paper, and which reported numbers moved. All ve
 - New subsection on the controls, with a new table and figure; the results tables gain a column for the MLP on neighbour averages and for the same-group rewiring control.
 - The structural-leakage explanation for the no-proxy result is now tested rather than asserted.
 - Added reference: Wu et al. (2019), simplified graph convolution.
-- The Zenodo archive placeholder is removed, since the paper goes to SSRN; the repository link placeholder stays. The AI-use declaration now says "both revisions".
+- The Zenodo archive placeholder is removed, since the paper goes to SSRN. The code and raw results are now at https://github.com/Sammione/guilt-by-connection, and the paper links to it. The AI-use declaration now says "both revisions".
 
 # 4. Numbers that moved
 
