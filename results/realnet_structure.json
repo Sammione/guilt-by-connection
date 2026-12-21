@@ -1,0 +1,12 @@
+{
+ "n": 25017.0,
+ "afr_share": 0.05888001248240471,
+ "afr_deg_mean": 1.305498981670061,
+ "afr_deg_median": 1.0,
+ "afr_nbr_afr_share": 0.5117004680187207,
+ "non_nbr_afr_share": 0.022432439528612003,
+ "afr_any_afr_nbr": 0.4657162253903598,
+ "edge_h": 0.9571057677523415,
+ "sim_afr_deg_mean": 9.939640268812832,
+ "sim_afr_nbr_afr_share": 0.9297083226463064
+}

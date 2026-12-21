@@ -26,3 +26,8 @@
 
 ## Numbers that moved
 `Changes_v2_to_v3.md` lists every reported number that moved, version 2 against version 3, and the claims that changed as a result.
+
+## Version 3.2 (21 December 2026): real-network test
+- **`realnet.py`** (new) repeats the experiment on real corporate-group links from GLEIF (170,811 entities, 128,098 direct-parent links; 1,473 African entities). Each run samples every group with an African entity plus random other groups up to 25,000 entities; attributes and ratings are simulated as in `make_graph`. Settings: weak proxy, strong proxy, no proxy, shuffled group, zero penalty; 10 runs each.
+- **`gleif_extract.py`** (new) builds the data file from GLEIF's golden copy. `stats.py` and `figs.py` (Figure 12) read the new results.
+- Result: models that use partners learned 6–11% of the penalty against 3.9% for the plain MLP (weak proxy), 15–20% against 9.3% (strong proxy); no excess with a shuffled group. African entities have 1.3 links on average, 51% of them to African entities.

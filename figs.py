@@ -214,4 +214,29 @@ ax.legend([Line2D([], [], color=COL[m], lw=1.5) for m in M5] + [Line2D([], [], c
           [LAB[m].replace('MLP on neighbour averages', 'MLP on nbr. avg.') for m in M5] + ['weak proxy', 'no proxy'],
           frameon=False, fontsize=6.6, loc='upper left', bbox_to_anchor=(1.0, 1.0))
 fig.tight_layout(); save(fig, 'fig11_controls')
+# Fig 12: real network (GLEIF corporate groups) against the simulation
+if 'realnet|reference|unaware|GCN' in C:
+    fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.0), gridspec_kw=dict(width_ratios=[0.8, 2.2]))
+    ax = axs[0]; RS = C['META|realnet|structure']
+    sim = [RS['sim_afr_deg_mean'][0], 100 * RS['sim_afr_nbr_afr_share'][0]]
+    real = [RS['afr_deg_mean'][0], 100 * RS['afr_nbr_afr_share'][0]]
+    x = np.arange(2); w = 0.36
+    ax.bar(x - w / 2, sim, w, color='#cbd5e1', label='Simulation, h = 0.9'); ax.bar(x + w / 2, real, w, color=BLUE, label='Real network')
+    for i in range(2):
+        ax.text(x[i] - w / 2, sim[i] + 2, f'{sim[i]:.0f}' if i else f'{sim[i]:.1f}', ha='center', fontsize=7.2)
+        ax.text(x[i] + w / 2, real[i] + 2, f'{real[i]:.0f}' if i else f'{real[i]:.1f}', ha='center', fontsize=7.2)
+    ax.set_xticks(x, ['Links per\nAfrican firm', '% of those links\nto African firms'], fontsize=7.4); ax.set_ylim(0, 112)
+    ax.set_title("African firms' links", fontsize=9.2, weight='bold', loc='left'); ax.legend(frameon=False, fontsize=6.8, loc='upper left')
+    ax = axs[1]
+    SETS = [('main|fb=0.5|h=0.9|unaware|{}', 'Simulation\nweak proxy'), ('realnet|reference|unaware|{}', 'Real network\nweak proxy'),
+            ('realnet|strong proxy|unaware|{}', 'Real network\nstrong proxy'), ('realnet|no proxy|unaware|{}', 'Real network\nno proxy'),
+            ('realnet|shuffled group|unaware|{}', 'Real network\nshuffled group')]
+    x = np.arange(len(SETS)); w = 0.16
+    for k, m in enumerate(M5):
+        vals = [g(t.format(m)) for t, _ in SETS]
+        ax.bar(x + (k - 2) * w, [v[0] for v in vals], w, yerr=[v[1] for v in vals], color=COL[m], capsize=1.0, error_kw=dict(lw=0.5), label=LAB[m])
+    ax.set_xticks(x, [l for _, l in SETS], fontsize=7.0); ax.axhline(0, color=DARK, lw=0.6); ax.set_ylim(-15, 100)
+    ax.set_ylabel('Penalty learned (%)'); ax.set_title('Penalty learned with country removed', fontsize=9.2, weight='bold', loc='left')
+    ax.legend(frameon=False, fontsize=6.8, loc='upper right')
+    fig.tight_layout(); save(fig, 'fig12_realnet')
 print('figures written to', OUT)

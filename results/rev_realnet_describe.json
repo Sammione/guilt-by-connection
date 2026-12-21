@@ -1,0 +1,17 @@
+{
+ "entities": 170811,
+ "links": 128098,
+ "groups": 42715,
+ "group_median": 2.0,
+ "group_max": 777,
+ "african": 1473,
+ "african_share": 0.008623566397948609,
+ "african_groups": 617,
+ "entities_in_african_groups": 15732,
+ "african_share_in_african_groups": 0.09363081617086194,
+ "african_link_share_to_african": 0.5117004680187207,
+ "same_country_links": 0.680923980077753,
+ "deg_median": 1.0,
+ "deg_p99": 9.0,
+ "deg_max": 504
+}

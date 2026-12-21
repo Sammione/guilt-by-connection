@@ -6,8 +6,8 @@ authors:
     given-names: Samuel
     affiliation: "ImpactCrest Consulting, Lagos, Nigeria"
     orcid: "https://orcid.org/0009-0005-1443-2351"
-version: "3.0.0"
-date-released: 2026-12-18
+version: "3.2.0"
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/Sammione/guilt-by-connection"
 keywords: [graph neural networks, fairness, ESG ratings, credit risk, homophily, AI auditing]

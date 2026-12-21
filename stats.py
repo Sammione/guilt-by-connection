@@ -27,13 +27,15 @@ def cfg_key(r):
             'mitigation': lambda: f"fb={c['feat_bias']}|h={c['h']}",
             'inductive': lambda: f"h={c['h']}",
             'placebo': lambda: f"fb={c['feat_bias']}|{c['variant']}",
-            'nsize': lambda: f"fb={c['feat_bias']}|n={c['n']}"}[e]()
+            'nsize': lambda: f"fb={c['feat_bias']}|n={c['n']}",
+            'realnet': lambda: r['setting_name']}[e]()
 
 
 raw = collections.defaultdict(lambda: collections.defaultdict(dict))     # key -> metric -> {seed: value}
 meta = collections.defaultdict(lambda: collections.defaultdict(list))
 masked = collections.defaultdict(list)
 for f in sorted(glob.glob(os.path.join(D, '*.jsonl'))):
+    if f.endswith('_describe.jsonl'): continue
     for l in open(f):
         r = json.loads(l); ck = cfg_key(r); e = r['exp']
         for x in r['rows']:
@@ -53,6 +55,10 @@ for k, v in masked.items(): cells[k]['masked_feature'] = v
 if os.path.exists(os.path.join(D, 'structure.json')):          # from structure.py
     for n, d in json.load(open(os.path.join(D, 'structure.json'))).items():
         cells[f'META|structure|n={n}'] = {m: ci(v) for m, v in d.items()}
+if os.path.exists(os.path.join(D, 'rev_realnet_describe.json')):   # from realnet.py: the full GLEIF network
+    cells['META|realnet|describe'] = {m: [v, 0.0, 1] for m, v in json.load(open(os.path.join(D, 'rev_realnet_describe.json'))).items()}
+if os.path.exists(os.path.join(D, 'realnet_structure.json')):     # from realnet.py --structure: the sampled networks
+    cells['META|realnet|structure'] = {m: [v, 0.0, 1] for m, v in json.load(open(os.path.join(D, 'realnet_structure.json'))).items()}
 
 
 def paired(ka, kb, metric='penalty'):
@@ -98,6 +104,20 @@ for k in list(raw):
             tests[k + '|vsReference'] = paired(k, '|'.join(p[:2] + ['reference'] + p[3:]))
         if p[-1] != 'MLP':
             tests[k + '|vsMLP'] = paired(k, '|'.join(p[:-1] + ['MLP']))
+# real network (GLEIF): each model against the MLP, settings against the reference, neutralised against unaware
+for k in list(raw):
+    p = k.split('|')
+    if p[0] != 'realnet': continue
+    if p[2] == 'unaware':
+        if p[-1] != 'MLP': tests[k + '|vsMLP'] = paired(k, '|'.join(p[:-1] + ['MLP']))
+        if p[1] != 'reference': tests[k + '|vsReference'] = paired(k, '|'.join(['realnet', 'reference'] + p[2:]))
+        for tag in ('afr', 'non'):
+            if 'rewire_net_' + tag in raw[k]:
+                v = np.array(list(raw[k]['rewire_net_' + tag].values()))
+                tests[k + '|rewire_net_' + tag] = dict(n=len(v), mean=float(v.mean()), t_p=float(stats.ttest_1samp(v, 0).pvalue),
+                                                       sign_p=float(stats.binomtest(int((v > 0).sum()), len(v)).pvalue))
+    if p[2] == 'aware-then-neutral':
+        tests[k + '|vsUnaware'] = paired(k, '|'.join(p[:2] + ['unaware', p[-1]]))
 # population size: Spearman of penalty learned on n, by proxy strength and model
 for fb in (0.0, 0.5):
     for m in ['MLP'] + GNNS:

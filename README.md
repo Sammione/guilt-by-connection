@@ -2,7 +2,7 @@
 
 Simulation code and raw results for **"Guilt by Connection: Graph Neural Networks Re-learn a Country Penalty in ESG Ratings Through Company Networks, Even When Country Is Removed"** (Samuel Omolaiye, 2026, working paper, second revision).
 
-All data are synthetic. GCN, GraphSAGE, relation-aware GraphSAGE and GAT are implemented in plain PyTorch (no torch_geometric), together with two network-free references: a plain MLP and an MLP on precomputed neighbour averages. Everything runs on CPU.
+Firm attributes and ratings are synthetic. The real-network test uses public GLEIF Legal Entity Identifier data (CC0), reduced to country codes and direct-parent links (`data/gleif_network.npz`, December 2026 files). GCN, GraphSAGE, relation-aware GraphSAGE and GAT are implemented in plain PyTorch (no torch_geometric), together with two network-free references: a plain MLP and an MLP on precomputed neighbour averages. Everything runs on CPU.
 
 Repository: https://github.com/Sammione/guilt-by-connection
 
@@ -18,6 +18,8 @@ pip install -r requirements.txt
 | `gbc2.py` | Revision experiments and controls: penalty size and form, realistic/weighted/directed networks, typed relationships, mitigations, unseen firms, placebos, population size |
 | `run_all.py` | Runs every experiment in parallel (one job per setting and seed) and writes `results/*.jsonl` |
 | `structure.py` | Clustering and degree by group across population sizes (`results/structure.json`) |
+| `gleif_extract.py` | Builds `data/gleif_network.npz` (country and direct-parent links only) from GLEIF's public golden copy; needs internet access |
+| `realnet.py` | Real-network test (paper Section 5.12): GLEIF corporate-group links and countries with simulated attributes and ratings |
 | `stats.py` | Aggregates all results into `results/stats.json` (means, 95% intervals, paired t-tests, exact sign tests, Spearman trends) |
 | `figs.py`, `eqs.py` | Figures and equation images used in the paper (`figures/`) |
 | `results/` | The exact raw results reported in the paper (one JSON line per run) and `stats.json` |
@@ -27,6 +29,7 @@ pip install -r requirements.txt
 ```
 python run_all.py --workers 4        # all experiments; about 1 hour 50 minutes on 4 CPU cores
 python structure.py results           # network shape by group, about a minute
+python realnet.py --data data/gleif_network.npz --seeds 10 --workers 4   # real network, about 1 hour on 4 cores
 python stats.py results
 python figs.py results figures && python eqs.py figures
 ```

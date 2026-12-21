@@ -1,5 +1,5 @@
 ---
-title: "Guilt by Connection: change log, version 2 to version 3"
+title: "Guilt by Connection: change log, version 2 to version 3.2"
 ---
 
 ::: {custom-style="Note line"}
@@ -78,3 +78,28 @@ Version 2 relinked all African test firms at once with undirected links; version
 - **Edge dropping is weaker than reported** once it uses only labelled firms' country.
 - **The relinking effect holds against its control**, and is stated net of it.
 
+
+# 6. Version 3.1 (20 December 2026): consistency fixes
+
+No experiment was rerun and no result changed. Each fix was checked against the result files.
+
+1. **Relinking range.** The abstract, key findings, H3, Section 5.4 and Table 11 now all give 67–84% for the three GNNs (86% for the MLP on neighbour averages); some places had said 67–86%.
+2. **Section 5.10.** "With and without a proxy" is now "with the weak proxy and with none", and a sentence adds that with the strong proxy in the main grid the MLP on neighbour averages still kept 15% after neutralising.
+3. **H4.** The range now says "(main grid, 30 runs)", which is why it differs from Section 5.10.
+4. **H7.** "1–−1%" is now "−1 to 1%"; ranges are now written low to high everywhere.
+5. **Section 5.4.** Non-African firms' scores are now "lowered by 67–85%" instead of "by −85 to −67%".
+6. **Section 5.2.** "30, 30 and 30 of 30 runs" is now "in all 30 runs".
+7. **Abstract.** The leak without a proxy "shrank" rather than "faded" as the population grew (GAT still learned 23% with 8,000 firms).
+8. **Table 7.** A note explains that the region-centred rows match for β = 0 and β = 0.5 because centring within region removes the proxy exactly.
+9. **Tables 9 and 10.** The captions say these 10 runs are separate from the 30 runs in Table 5, which is why the plain MLP shows 0.7% there and 4.3% in Table 5.
+10. **Reproducibility.** Section 4.9 and the declarations now say that numbers can differ slightly on other machines or library versions. Rerunning GCN and GAT on the same setup reproduced the stored results exactly (two seeds, each run twice), so the text does not claim run-to-run differences.
+11. **Running header.** Now reads "Working paper, second revision, December 2026", matching page 1.
+
+# 7. Version 3.2 (21 December 2026): a real company network
+
+New experiment, new Section 4.9 and Section 5.12, Table 12 and Figure 12. No earlier result changed.
+
+- **Data.** Public GLEIF Legal Entity Identifier data: 170,811 entities, 128,098 active direct-parent links, 1,473 African entities. Each run takes every corporate group with an African entity plus random other groups, 25,000 entities in all. The network and countries are real; attributes and ratings are simulated as before.
+- **Result.** With the weak proxy the plain MLP learned 3.9% of the penalty and the models that use partners 6–11%; with the strong proxy 9.3% against 15–20%. With a shuffled group there was no excess over the MLP. The leak is about a tenth of the simulation's, because African entities have 1.3 links on average and 51% of them go to African entities, against about 10 and 93% in the simulation.
+- **Text.** The abstract, key findings, contributions, discussion, limitations, future work, conclusion and data statement now report this result; the abstract was shortened to keep it on page 1. GLEIF (2026) added to the references.
+- **Code.** New `realnet.py` and `gleif_extract.py`; the data file is in `data/`.
